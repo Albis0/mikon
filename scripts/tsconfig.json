@@ -1,0 +1,1 @@
+{"compilerOptions":{"jsx":"react-jsx","module":"nodenext","moduleResolution":"nodenext","strict":true,"skipLibCheck":false,"target":"es2022","noEmit":true},"files":["types.tsx"]}
