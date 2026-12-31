@@ -46,22 +46,22 @@ write("sumi.d.ts", 'import type { Icon } from "./types.js";\nexport type { Icon,
 write("kemono.d.ts", 'import type { Race, RaceIcon } from "./types.js";\nexport type { Race, RaceIcon, RaceIconProps } from "./types.js";\nexport const races: Record<Race, unknown>;\n' + types("RaceIcon"));
 
 // a plain text guide for AI assistants
-writeFileSync(new URL("../llms.txt", import.meta.url), `# mikon
+writeFileSync(new URL("../llms.txt", import.meta.url), `# mikon-icons
 
 > ${Object.keys(names).length} React icons in three styles. Every style exports the same component names.
 
-Install: npm install mikon (React 18 or newer, types included)
+Install: npm install mikon-icons (React 18 or newer, types included)
 
 ## Import
 
 There is no root export. Import from one of these paths:
 
-- mikon/kiri: sharp shapes with one diagonal cut, one or two colors
-- mikon/sumi: manga ink, one color
-- mikon/kemono: animal ears and horns, one or two colors
+- mikon-icons/kiri: sharp shapes with one diagonal cut, one or two colors
+- mikon-icons/sumi: manga ink, one color
+- mikon-icons/kemono: animal ears and horns, one or two colors
 
 \`\`\`jsx
-import { SaveIcon } from "mikon/kiri";
+import { SaveIcon } from "mikon-icons/kiri";
 
 <SaveIcon size={24} filled accent="#ff4a26" cut="left" />
 \`\`\`

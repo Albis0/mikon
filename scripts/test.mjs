@@ -1,9 +1,9 @@
 // Renders every icon with every prop combination and checks the output.
 import { createElement as h } from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
-import * as kiri from "mikon/kiri";
-import * as sumi from "mikon/sumi";
-import * as kemono from "mikon/kemono";
+import * as kiri from "mikon-icons/kiri";
+import * as sumi from "mikon-icons/sumi";
+import * as kemono from "mikon-icons/kemono";
 const names = (s) => Object.keys(s).filter((n) => n.endsWith("Icon")).sort();
 const all = names(kiri), errors = [];
 let count = 0;

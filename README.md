@@ -16,23 +16,23 @@
 <p align="center">91 React icons in three styles.</p>
 
 <p align="center">
-  <img src="assets/icons-kiri.svg" width="100%" alt="mikon/kiri: sharp shapes with one diagonal cut">
-  <img src="assets/icons-sumi.svg" width="100%" alt="mikon/sumi: manga ink">
-  <img src="assets/icons-kemono.svg" width="100%" alt="mikon/kemono: animal ears and horns">
+  <img src="assets/icons-kiri.svg" width="100%" alt="mikon-icons/kiri: sharp shapes with one diagonal cut">
+  <img src="assets/icons-sumi.svg" width="100%" alt="mikon-icons/sumi: manga ink">
+  <img src="assets/icons-kemono.svg" width="100%" alt="mikon-icons/kemono: animal ears and horns">
 </p>
 
 ## Install
 
 ```sh
-npm install mikon
+npm install mikon-icons
 ```
 
 ## Usage
 
-Import from `mikon/kiri`, `mikon/sumi` or `mikon/kemono`. The icon names are the same in all three.
+Import from `mikon-icons/kiri`, `mikon-icons/sumi` or `mikon-icons/kemono`. The icon names are the same in all three.
 
 ```jsx
-import { SaveIcon } from "mikon/kiri";
+import { SaveIcon } from "mikon-icons/kiri";
 
 <SaveIcon />
 ```
@@ -97,7 +97,7 @@ Other props go to the `svg` element. Races: `neko` `kitsune` `inu` `ookami` `usa
 
 ## AI
 
-[llms.txt](llms.txt) lists every icon name and prop in plain text. It also ships in the package, at `node_modules/mikon/llms.txt`.
+[llms.txt](llms.txt) lists every icon name and prop in plain text. It also ships in the package, at `node_modules/mikon-icons/llms.txt`.
 
 ## Development
 
