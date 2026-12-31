@@ -1,0 +1,129 @@
+# mikon
+
+> 91 React icons in three styles. Every style exports the same component names.
+
+Install: npm install mikon (React 18 or newer, types included)
+
+## Import
+
+There is no root export. Import from one of these paths:
+
+- mikon/kiri: sharp shapes with one diagonal cut, one or two colors
+- mikon/sumi: manga ink, one color
+- mikon/kemono: animal ears and horns, one or two colors
+
+```jsx
+import { SaveIcon } from "mikon/kiri";
+
+<SaveIcon size={24} filled accent="#ff4a26" cut="left" />
+```
+
+## Props
+
+No prop is required.
+
+- size: number or string, default 24. 16 and 24 are separate drawings, sumi also has 48.
+- filled: boolean, default false.
+- color: string, default currentColor.
+- accent: string, no default. Second color in kiri and kemono. No effect in sumi.
+- cut: "left" or "right", kiri only. Default "right", except RedoIcon and LightningIcon ("left").
+- race: kemono only, the default depends on the icon. One of: neko, kitsune, inu, ookami, usagi, nezumi, kuma, tanuki, tora, uma, ushi, hitsuji, shika, oni, akuma, ryu, elf, koumori.
+- title: string, no default. Accessible name. Without it the icon is hidden from screen readers.
+
+Other props and ref go to the svg element.
+
+## Icons
+
+Use only these names:
+
+- AddIcon
+- ArrowDownIcon
+- ArrowLeftIcon
+- ArrowRightIcon
+- ArrowUpIcon
+- BarChartIcon
+- BellIcon
+- BookmarkIcon
+- BuildingIcon
+- CalculatorIcon
+- CalendarIcon
+- CameraIcon
+- CardIcon
+- CartIcon
+- CheckIcon
+- ChevronDownIcon
+- ChevronLeftIcon
+- ChevronRightIcon
+- ChevronUpIcon
+- ClockIcon
+- CloseIcon
+- CloudIcon
+- CodeIcon
+- CopyIcon
+- DatabaseIcon
+- DeleteIcon
+- DownloadIcon
+- EditIcon
+- ExpandIcon
+- FileIcon
+- FilterIcon
+- FlagIcon
+- FolderIcon
+- GiftIcon
+- GlobeIcon
+- HeartIcon
+- HelpIcon
+- HomeIcon
+- ImageIcon
+- InfoIcon
+- InvoiceIcon
+- KeyIcon
+- LightningIcon
+- LinkIcon
+- LiraIcon
+- LockIcon
+- LoginIcon
+- LogoutIcon
+- MailIcon
+- MapPinIcon
+- MenuIcon
+- MicIcon
+- MinusIcon
+- MoneyIcon
+- MoonIcon
+- MoreIcon
+- PackageIcon
+- PauseIcon
+- PercentIcon
+- PhoneIcon
+- PieChartIcon
+- PlayIcon
+- PreviewIcon
+- PreviewOffIcon
+- PrintIcon
+- RedoIcon
+- RefreshIcon
+- SaveIcon
+- SearchIcon
+- SendIcon
+- SettingsIcon
+- ShareIcon
+- SortIcon
+- StarIcon
+- StopIcon
+- SunIcon
+- TableIcon
+- TagIcon
+- TerminalIcon
+- TruckIcon
+- UndoIcon
+- UnlockIcon
+- UploadIcon
+- UserIcon
+- UsersIcon
+- ValidateIcon
+- VolumeIcon
+- WalletIcon
+- WarningIcon
+- XmlFileIcon
+- XsltFileIcon

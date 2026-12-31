@@ -29,37 +29,17 @@ npm install mikon
 
 ## Usage
 
-### Pick a style
-
-Each style has its own import path: `mikon/kiri`, `mikon/sumi` or `mikon/kemono`.
-
-```jsx
-import { SaveIcon, SearchIcon, MailIcon } from "mikon/kiri";
-
-<SaveIcon />
-<SearchIcon />
-<MailIcon />
-```
-
-<img src="assets/usage-start.svg" width="100%" alt="Save, search and mail icons in the kiri style">
-
-The names are the same in every style. To switch, change the path:
-
-```diff
-- import { SaveIcon } from "mikon/kiri";
-+ import { SaveIcon } from "mikon/sumi";
-```
-
-To use two styles in one file, rename one of them:
+Import from `mikon/kiri`, `mikon/sumi` or `mikon/kemono`. The icon names are the same in all three.
 
 ```jsx
 import { SaveIcon } from "mikon/kiri";
-import { SaveIcon as InkSaveIcon } from "mikon/sumi";
+
+<SaveIcon />
 ```
 
-### Size
-
-`16` and `24` are separate drawings, and sumi also has one for `48`. The closest one is picked from `size`.
+<table>
+<tr>
+<td>
 
 ```jsx
 <SettingsIcon size={16} />
@@ -67,76 +47,62 @@ import { SaveIcon as InkSaveIcon } from "mikon/sumi";
 <SettingsIcon size={48} />
 ```
 
-<img src="assets/usage-size.svg" width="100%" alt="The settings icon in three sizes">
-
-### Fill and color
-
-Icons take the text color around them. `accent` adds a second color in kiri and kemono.
+</td>
+<td><img src="assets/usage-size.svg" width="320" alt="The settings icon in three sizes"></td>
+</tr>
+<tr>
+<td>
 
 ```jsx
 <BellIcon />
 <BellIcon filled />
 <BellIcon filled accent="#ff4a26" />
-<BellIcon filled color="#4da3ff" accent="#ffc83d" />
 ```
 
-<img src="assets/usage-color.svg" width="100%" alt="The bell icon as outline, filled, with an accent and in two colors">
-
-### Cut
-
-kiri icons can be cut on either side. The default is `"right"`, except for `RedoIcon` and `LightningIcon`.
+</td>
+<td><img src="assets/usage-color.svg" width="320" alt="The bell icon as outline, filled and with an accent"></td>
+</tr>
+<tr>
+<td>
 
 ```jsx
-import { CloseIcon } from "mikon/kiri";
-
+// kiri
 <CloseIcon cut="left" accent="#ff4a26" />
 <CloseIcon cut="right" accent="#ff4a26" />
 ```
 
-<img src="assets/usage-cut.svg" width="100%" alt="The close icon cut on the left and on the right">
-
-### Race
-
-Every kemono icon has its own ears. `race` changes them.
+</td>
+<td><img src="assets/usage-cut.svg" width="320" alt="The close icon cut on the left and on the right"></td>
+</tr>
+<tr>
+<td>
 
 ```jsx
-import { FolderIcon } from "mikon/kemono";
-
-<FolderIcon accent="#ff6b4a" />
+// kemono
 <FolderIcon race="kitsune" accent="#ff6b4a" />
 <FolderIcon race="usagi" accent="#ff6b4a" />
 <FolderIcon race="shika" accent="#ff6b4a" />
 ```
 
-<img src="assets/usage-race.svg" width="100%" alt="The folder icon with bear ears, fox ears, rabbit ears and antlers">
-
-All 18: `neko` `kitsune` `inu` `ookami` `usagi` `nezumi` `kuma` `tanuki` `tora` `uma` `ushi` `hitsuji` `shika` `oni` `akuma` `ryu` `elf` `koumori`
-
-### Buttons
-
-Icons are hidden from screen readers. If there is no text next to one, name the button or give the icon a `title`.
-
-```jsx
-<button aria-label="Save" onClick={save}>
-  <SaveIcon />
-</button>
-
-<WarningIcon title="Has errors" />
-```
+</td>
+<td><img src="assets/usage-race.svg" width="320" alt="The folder icon with fox ears, rabbit ears and antlers"></td>
+</tr>
+</table>
 
 ## Props
 
 <img src="assets/props.svg" width="100%" alt="size: width and height in pixels, default 24. filled: solid version, default false. color: main color, default currentColor. accent: second color in kiri and kemono, default none. cut: side of the cut in kiri, left or right, default right. race: ears or horns in kemono, default set per icon. title: name for screen readers, default none.">
 
-Anything else, such as `className`, `style` or `ref`, goes to the `svg` element.
+Other props go to the `svg` element. Races: `neko` `kitsune` `inu` `ookami` `usagi` `nezumi` `kuma` `tanuki` `tora` `uma` `ushi` `hitsuji` `shika` `oni` `akuma` `ryu` `elf` `koumori`
+
+## AI
+
+[llms.txt](llms.txt) lists every icon name and prop in plain text. It also ships in the package, at `node_modules/mikon/llms.txt`.
 
 ## Development
 
-`design/` draws the icons and writes the data files in `src/`.
-
 ```sh
-npm install
-npm run generate   # icons
-npm run logos      # logo and the images on this page
+npm run generate   # draws the icons into src/
+npm run logos      # draws the images on this page
 npm test
 ```

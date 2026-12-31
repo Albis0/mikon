@@ -131,18 +131,17 @@ save("props", 1200, rows.length * tall, rows.map(([name, value, meaning, style, 
     text(wide, name, 40, 44, y + 71, s.ink) + text(regular, meaning, 25, 300, y + 52, s.ink) + text(regular, `default: ${value}`, 22, 300, y + 86, s.ink) +
     icons.map(([n, props], j) => { const size = props.size ?? 56; return icon(s.set, n, { color: s.ink, accent: s.accent, size, ...props }, 868 + j * 80 - size / 2, y + tall / 2 - size / 2); }).join("");
 }).join(""));
-// what the examples in the Usage section draw
+// the results next to the code in the Usage section
 const example = (name, style, icons) => {
-  const s = styles[style];
-  let at = 44;
-  save(`usage-${name}`, 1200, 120, icons.map(([n, props]) => {
-    const size = (props.size ?? 24) * 1.5, out = icon(s.set, n, { color: s.ink, ...props, size }, at, 60 - size / 2);
-    at += size + 44;
+  const s = styles[style], sizes = icons.map(([, props]) => (props.size ?? 24) * 1.5);
+  let at = (320 - sizes.reduce((a, b) => a + b + 22, -22)) / 2;
+  save(`usage-${name}`, 320, 120, icons.map(([n, props], i) => {
+    const out = icon(s.set, n, { color: s.ink, ...props, size: sizes[i] }, at, 60 - sizes[i] / 2);
+    at += sizes[i] + 22;
     return out;
   }).join(""), s.bg);
 };
-example("start", "kiri", [["Save", { size: 40 }], ["Search", { size: 40 }], ["Mail", { size: 40 }]]);
 example("size", "sumi", [16, 24, 48].map((size) => ["Settings", { size }]));
-example("color", "kiri", [["Bell", { size: 40 }], ["Bell", { size: 40, filled: true }], ["Bell", { size: 40, filled: true, accent: "#ff4a26" }], ["Bell", { size: 40, filled: true, color: "#4da3ff", accent: "#ffc83d" }]]);
-example("cut", "kiri", [["Close", { size: 40, cut: "left", accent: "#ff4a26" }], ["Close", { size: 40, cut: "right", accent: "#ff4a26" }]]);
-example("race", "kemono", [["Folder", { size: 40, accent: "#ff6b4a" }], ...["kitsune", "usagi", "shika"].map((race) => ["Folder", { size: 40, race, accent: "#ff6b4a" }])]);
+example("color", "kiri", [{}, { filled: true }, { filled: true, accent: "#ff4a26" }].map((props) => ["Bell", { size: 36, ...props }]));
+example("cut", "kiri", ["left", "right"].map((cut) => ["Close", { size: 36, cut, accent: "#ff4a26" }]));
+example("race", "kemono", ["kitsune", "usagi", "shika"].map((race) => ["Folder", { size: 36, race, accent: "#ff6b4a" }]));
