@@ -17,7 +17,7 @@ export interface RaceIconProps extends IconProps {
 }
 export type RaceIcon = ForwardRefExoticComponent<RaceIconProps & RefAttributes<SVGSVGElement>>;
 export interface CutIconProps extends IconProps {
-  /** which bottom corner is cut off; default right (left for RedoIcon) */
+  /** which bottom corner is cut off; default right (left for RedoIcon and LightningIcon) */
   cut?: "left" | "right";
 }
 export type CutIcon = ForwardRefExoticComponent<CutIconProps & RefAttributes<SVGSVGElement>>;

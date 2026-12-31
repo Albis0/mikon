@@ -838,7 +838,7 @@ export function kemono(k, m) {
       ),
       m === 24 ? 1.3 : 0.8,
     );
-    yer = [12, 4.6, 13.4, 20];
+    yer = [12, 3.4, 11.2, 14];
     det = union([
       R(
         [

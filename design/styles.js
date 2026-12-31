@@ -80,7 +80,7 @@ export function ince(t, w, m, uc, j) {
   return ciz(t.ince, w, m, uc, j);
 }
 
-export function bol(g, ust, alt) {
+export function bol(g, ust, alt, es = 0.3) {
   let dis, p, b, geri, kal;
   dis = g.difference(ust);
   p = polygons(dis).map((q) => [q, q.intersection(alt)]);
@@ -88,14 +88,19 @@ export function bol(g, ust, alt) {
     return [g, EMPTY];
   }
   b = Math.max(...p.map(([_, a]) => a.area));
-  geri = union([...p.filter(([q, a]) => a.area < 0.3 * b).map(([q, a]) => q), EMPTY]);
-  kal = union([...p.filter(([_, a]) => a.area >= 0.3 * b).map(([_, a]) => a), EMPTY]);
+  geri = union([...p.filter(([q, a]) => a.area < es * b).map(([q, a]) => q), EMPTY]);
+  kal = union([...p.filter(([_, a]) => a.area >= es * b).map(([_, a]) => a), EMPTY]);
+  // a part that is almost completely below the cut goes below it as a whole
+  const batan = union([...polygons(g).filter((q) => q.intersection(ust).area < 0.12 * q.area), EMPTY]);
+  if (!batan.isEmpty) {
+    return [union([g.intersection(ust), geri.buffer(0.01)]).intersection(g).difference(batan), union([kal, batan])];
+  }
   return [union([g.intersection(ust), geri.buffer(0.01)]).intersection(g), kal];
 }
 
 export function kiri(n, m, sol = false) {
   let t, a, w, h, s, yon, f, d, kes, ust, alt, i, k, a1, b1, a2, b2, B, dis, sym, x0, _, x1, e, temiz, u, ua, du, da;
-  t = T_[n];
+  t = { ...T_[n], ...T_[n].kiri };
   if (t.ters && !sol) {
     return kiri(n, m, true).map((g) => ayna(g, m));
   }
@@ -126,7 +131,15 @@ export function kiri(n, m, sol = false) {
       [i, k] = [i, k].map((v) => polygons(v).sort((a, b) => (sol ? -1 : 1) * (a.centroid.x - b.centroid.x)));
       return [union(i.slice(0, 2)), union(k.slice(0, 2)), i[2], k[2]];
     }
-    [[a1, b1], [a2, b2]] = [bol(i, ust, alt), bol(k, ust, alt)];
+    if (t.ayri) {
+      // the same cut on every line
+      const kay = (g, dy) => translate(g, 0, dy);
+      return [[i, 0], [i, 1], [k, 0], [k, 1]].map(([g, q]) => union(polygons(g).map((p) => {
+        const dy = 18 * f - round(p.centroid.y * 100) / 100;
+        return kay(bol(kay(p, dy), ust, alt, 0)[q], -dy);
+      }))).reduce((o, g, j) => ((o[[0, 2, 1, 3][j]] = g), o), []);
+    }
+    [[a1, b1], [a2, b2]] = [bol(i, ust, alt, t.es), bol(k, ust, alt, t.es)];
     return [a1, a2, b1, b2];
   }
   B = otur(t.B, m);
@@ -148,8 +161,8 @@ export function kiri(n, m, sol = false) {
       [-40, e + 40],
     ]),
   ])[0];
-  [u, ua] = bol(B, ust, alt);
-  [du, da] = !dis.isEmpty ? bol(dis.difference(B), ust, alt) : [EMPTY, EMPTY];
+  [u, ua] = bol(B, ust, alt, t.es);
+  [du, da] = t.bx ? [dis.difference(B), EMPTY] : !dis.isEmpty ? bol(dis.difference(B), ust, alt, t.es) : [EMPTY, EMPTY];
   sym = sym.intersection(temiz).intersection(B);
   sym = union(polygons(sym).filter((p) => p.area > 1.2 * f * f));
   return [union([u.difference(u.buffer(-w, { ...J })), sym, du]), union([u.difference(sym), du]), union([ua, da])];
@@ -157,7 +170,7 @@ export function kiri(n, m, sol = false) {
 
 export function kemono(n, m) {
   let t, f, a, w, s, ol, B, k, ic, kare, g, x0, y0, x1, y1, v, kf, ar, sil, dis0, tum, tr, tl, dis, sym, b, dx, cx, ys, y, r;
-  t = T_[n];
+  t = { ...T_[n], ...T_[n].kemono };
   f = m / 24;
   a = m === 24;
   [w, s] = a ? [1.5, 1.5] : [1.15, 1.1];
@@ -235,8 +248,9 @@ export function kemono(n, m) {
   sym = union([ciz(tl(t.L ?? []), s / f, 24, "round", "round"), tr(t.F ?? EMPTY)]).intersection(B);
   sil = union([B, dis]);
   b = sil.bounds;
-  dx = Math.min(4.4, (b[2] - b[0]) * 0.27);
-  cx = 12;
+  // kul: where the ears sit when the middle of the icon is not a good place
+  cx = t.kul ? 12 + (t.kul[0] - (x0 + x1) / 2) * k : 12;
+  dx = t.kul ? t.kul[1] : Math.min(4.4, (b[2] - b[0]) * 0.27);
   function tepe(x) {
     let q;
     q = sil.intersection(
@@ -252,7 +266,7 @@ export function kemono(n, m) {
   y = Math.min(12.5, Math.max(7.6, Math.max(...ys) + 0.6));
   [B, dis, sym, sil] = [B, dis, sym, sil].map(ol);
   r = B.buffer(-w);
-  return [union([B.difference(r), sym, dis]), union([B.difference(sym), dis]), sil, [cx * f, dx * f, y * f, 6]];
+  return [union([B.difference(r), sym, dis]), union([B.difference(sym), dis]), sil, [cx * f, dx * f, y * f, t.kul?.[3] ?? 6, ...(t.kul?.[2] ? [t.kul[2]] : [])]];
 }
 
 export function parcala(r) {
