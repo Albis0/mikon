@@ -1,7 +1,6 @@
 {
   "name": "mikon",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "91 React icons in three styles",
   "type": "module",
   "sideEffects": false,
@@ -40,5 +39,16 @@
     "react-dom": "^19",
     "typescript": "^5"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://mikon.albis.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Albis0/mikon.git"
+  },
+  "keywords": [
+    "react",
+    "icons",
+    "svg",
+    "manga"
+  ]
 }
