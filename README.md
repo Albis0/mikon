@@ -106,3 +106,7 @@ npm run generate   # draws the icons into src/
 npm run logos      # draws the images on this page
 npm test
 ```
+
+## License
+
+[MIT](LICENSE)

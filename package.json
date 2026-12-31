@@ -39,5 +39,6 @@
     "react": "^19",
     "react-dom": "^19",
     "typescript": "^5"
-  }
+  },
+  "license": "MIT"
 }
